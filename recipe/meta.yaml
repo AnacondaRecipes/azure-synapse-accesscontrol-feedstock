@@ -1,0 +1,48 @@
+{% set name = "azure-synapse-accesscontrol" %}
+{% set version = "0.5.0" %}
+
+package:
+  name: {{ name }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.zip
+  sha256: 835e324a2072a8f824246447f049c84493bd43a1f6bac4b914e78c090894bb04
+
+build:
+  number: 0
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - wheel
+    - setuptools
+    - python
+    - pip
+  run:
+    - python
+    - msrest >=0.5.0
+    - azure-common >=1.1,<2
+    - azure-core >=1.6.0,<2.0.0
+
+test:
+  imports:
+    - azure.synapse.accesscontrol
+  requires:
+    - pip
+  commands:
+    - pip check
+
+about:
+  home: https://github.com/Azure/azure-sdk-for-python
+  summary: Microsoft Azure Synapse AccessControl Client Library for Python
+  license: MIT
+  license_file: LICENSE
+  license_family: MIT
+  description: Microsoft Azure Synapse AccessControl Client Library for Python
+  dev_url: https://github.com/Azure/azure-sdk-for-python
+  doc_url: https://github.com/Azure/azure-sdk-for-python
+
+extra:
+  recipe-maintainers:
+    - janjagusch

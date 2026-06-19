@@ -1,5 +1,5 @@
 {% set name = "azure-synapse-accesscontrol" %}
-{% set version = "0.5.0" %}
+{% set version = "0.7.0" %}
 
 package:
   name: {{ name }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.zip
-  sha256: 835e324a2072a8f824246447f049c84493bd43a1f6bac4b914e78c090894bb04
+  sha256: 565aa26336d560c028775e8ae50d0691aa7089e96170e78342371b773da3137c
 
 build:
   number: 0
